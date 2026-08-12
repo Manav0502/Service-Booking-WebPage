@@ -1,3 +1,7 @@
+// Iterative development note:
+// The cart logic was refined across multiple passes to preserve quantity state,
+// prevent DOM card removal during skip actions, and validate cart state before booking.
+
 const servicesData = [
     { id: 1, name: 'Wash & Fold', price: 10.00, image: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=200&auto=format&fit=crop&q=60' },
     { id: 2, name: 'Dry Cleaning', price: 15.00, image: 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=200&auto=format&fit=crop&q=60' },
@@ -38,19 +42,17 @@ function renderServices() {
 function handleAddItem(id) {
     cart[id] = (cart[id] || 0) + 1;
     updateCartUI();
+    showNotification('Service added to cart successfully.', false);
 }
 
 function handleSkipItem(id) {
+    // Fix: skip should reduce quantity, not remove the service card from the DOM.
+    // This keeps the item available to be added again later.
     if (cart[id] && cart[id] > 0) {
         cart[id] -= 1;
         if (cart[id] === 0) {
             delete cart[id];
         }
-    }
-
-    const serviceCard = document.querySelector(`.btn-skip[onclick="handleSkipItem(${id})"]`)?.closest('.service-card');
-    if (serviceCard && !(cart[id] > 0)) {
-        serviceCard.remove();
     }
 
     updateCartUI();
@@ -124,13 +126,20 @@ logoutBtn.addEventListener('click', () => {
 addToCartBtn.addEventListener('click', () => {
     const total = calculateTotal();
     if (total === 0) {
-        alert('Select some items first using the "Add Item" buttons!');
-    } else {
-        alert(`Items added to cart! Current Total: $${total.toFixed(2)}`);
+        showNotification('Please select a service before adding to the cart.', true);
+        return;
     }
+
+    showNotification(`Cart ready. Current total: $${total.toFixed(2)}`, false);
 });
 
 quickBookBtn.addEventListener('click', () => {
+    const total = calculateTotal();
+    if (total === 0) {
+        showNotification('Please add at least one service before booking.', true);
+        return;
+    }
+
     bookingForm.scrollIntoView({ behavior: 'smooth' });
     document.getElementById('fullName').focus();
 });
