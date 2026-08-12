@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFold Laundry Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>🧺 FreshFold Laundry</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div class="nav-user">
+            <span class="username" id="userDisplay">Manav Agarwal</span>
+            <button class="btn-logout" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <section class="left-section">
+            <div class="card">
+                <h2>Selected Items</h2>
+                <div id="addedItemsContainer">
+                    <p class="empty-msg" id="emptyCartMsg">No items added yet.</p>
+                    <ul class="added-items-list" id="addedItemsList"></ul>
+                </div>
+                <div class="total-container">
+                    <span>Total Amount:</span>
+                    <span id="totalAmount">$0.00</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Book Now</h2>
+                <div id="notification"></div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-book-submit" id="bookNowSubmitBtn">Book Now</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="right-section card">
+            <div class="browse-header">
+                <h2>Browse Our Services</h2>
+                <p>Choose from our top-quality care options for your garments. Click 'Add Item' to add items to your cart list.</p>
+            </div>
+
+            <div class="services-grid" id="servicesContainer"></div>
+
+            <div class="cart-options-bar">
+                <div>
+                    <strong>Ready to place order?</strong>
+                    <p class="cart-options-subtext">Review your cart and proceed to confirm booking.</p>
+                </div>
+                <div class="action-btns">
+                    <button class="btn-cart-action" id="addToCartBtn">Add to Cart</button>
+                    <button class="btn-cart-action primary" id="quickBookBtn">Book Now</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
